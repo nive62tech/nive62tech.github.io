@@ -19,3 +19,4 @@ Missing photos show a pastel placeholder.
 
 ## Deploy (GitHub Pages)
 Repo Settings > Pages > Deploy from branch > main > / (root)
+- Hindi (हिन्दी) is available as a third language: EN / മലയാളം / हिन्दी toggle in the header

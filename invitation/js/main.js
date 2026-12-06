@@ -1,8 +1,9 @@
-// language toggle (remembered)
-const body=document.body,lb=document.getElementById('langBtn');
-const setLang=l=>{body.dataset.lang=l;try{localStorage.setItem('lang',l)}catch(e){}if(lb)lb.textContent=l==='en'?'മലയാളം':'English'};
+// language toggle (remembered): en / ml / hi
+const body=document.body,lbs=document.querySelectorAll('[data-l]');
+const setLang=l=>{body.dataset.lang=l;document.documentElement.lang=l;try{localStorage.setItem('lang',l)}catch(e){}lbs.forEach(b=>b.classList.toggle('act',b.dataset.l===l))};
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
-setLang(saved);if(lb)lb.onclick=()=>{setLang(body.dataset.lang==='en'?'ml':'en');drawVine()};
+if(!['en','ml','hi'].includes(saved))saved='en';
+setLang(saved);lbs.forEach(b=>b.onclick=()=>{setLang(b.dataset.l);drawVine()});
 
 // music (starts only after a tap)
 const bgm=document.getElementById('bgm'),mb=document.getElementById('musicBtn');

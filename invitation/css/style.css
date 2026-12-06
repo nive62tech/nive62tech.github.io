@@ -132,3 +132,12 @@ h1.script{font-size:clamp(2.6rem,7.5vw,4.8rem)}
 .kicker{font-weight:700;color:var(--mint2);font-size:1.15rem;margin-top:6px}
 .fn.big .part+.part{margin-top:28px;padding-top:24px;border-top:1px dashed var(--rose)}
 .tba{font-size:.9em;opacity:.7;font-style:italic}
+/* ---- v5: Hindi ---- */
+body[data-lang=en] .hi,body[data-lang=ml] .hi,body[data-lang=hi] .en,body[data-lang=hi] .ml{display:none}
+.hi{font-family:'Noto Serif Devanagari','Cormorant Garamond',serif;font-size:.92em;line-height:1.8}
+h1.script .hi,h2 .hi{font-size:.55em}
+.gsec h3 .hi{font-size:1.5rem}
+.mono .hi{font:600 1rem/1 'Noto Serif Devanagari',serif}
+.langs{display:flex;gap:4px}
+.tools button.act{background:var(--rose);border-color:var(--rose);color:#fff}
+.tools button{padding:2px 11px}
