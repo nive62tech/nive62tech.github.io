@@ -22,7 +22,7 @@ function drawVine(){
  if(!box)return;
  const svg=box.querySelector('svg'),ms=[...box.querySelectorAll('.moment')];
  svg.innerHTML='<path class="vine"/>';dots.forEach(d=>d.remove());dots=[];leaves=[];
- const W=box.clientWidth,H=box.clientHeight,m=W<700,cx=m?27:W/2,amp=m?8:36;
+ const W=box.clientWidth,H=box.clientHeight,m=W<700,cx=W/2,amp=m?14:36;
  const pts=[[cx,0]];
  ms.forEach((el,i)=>pts.push([cx+(i%2?-amp:amp),el.offsetTop+el.offsetHeight/2]));
  pts.push([cx,H]);
