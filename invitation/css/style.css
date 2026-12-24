@@ -228,3 +228,19 @@ footer .mono{margin-bottom:14px}
  .save .time{background:none;padding:0;font-size:1.2rem;white-space:nowrap}
 }
 .muh b{font-size:clamp(2.2rem,10vw,4.4rem)}
+
+/* round logo (initials show only if logo.png is missing) */
+.logo{display:block;width:min(30vw,130px);aspect-ratio:1;border-radius:50%;object-fit:contain;margin:0 auto 8px}
+.mono[hidden]{display:none}
+
+/* phone: date, place and time share one size */
+@media(max-width:736px){
+ .hero{padding-top:8px}
+ .duo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .mid-top{margin-top:4px}
+ .couple img{width:128%;max-height:calc(100svh - 340px)}
+ .save{font-size:min(8.3vw,2.4rem);padding:0}
+ .hero .save .date,.hero .save .venue,.hero .save .time{font-size:1em;font-weight:700;line-height:1.12;margin:0;letter-spacing:0}
+ .hero .save .ml{font-size:.75em;line-height:1.35}
+ .hero .save .hi{font-size:.85em;line-height:1.35}
+}
