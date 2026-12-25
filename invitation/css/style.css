@@ -201,46 +201,53 @@ footer .mono{margin-bottom:14px}
  footer{padding:40px 20px}
 }
 
-/* date: big day, then month and year */
-.save .date{display:flex;flex-direction:column;align-items:center;white-space:normal}
-.save .date b{font-size:2.3em;line-height:.9}
-.save .date small{font-size:.8em}
-
-/* phone first screen: huge names on the right above the photo, details fill the side */
-@media(max-width:736px){
- .duo{grid-template-areas:"head head" "top top" "pic bot";grid-template-rows:auto auto 1fr}
- .mid-top{margin-top:14px;justify-self:end;text-align:right}
- .hero h1.script{font-size:clamp(3rem,16.5vw,5.5rem);line-height:1.05}
- .hero h1 .ml,.hero h1 .hi{font-size:.62em;line-height:1.5}
- .couple{align-self:end}
- .couple img{max-height:calc(100svh - 300px)}
- .mid-bot{align-self:stretch;margin:10px 0 0;display:flex}
- .save{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
- .save .date{font-size:1.9rem}
- .save .venue{font-size:1.25rem;margin:0}
- .save .time{margin:0;font-size:1.25rem}
- .mid-top{padding-right:14px}
- .hero h1.script{font-size:clamp(2.7rem,14.5vw,5rem);white-space:nowrap}
- .save .date{font-size:1.5rem}
- .save .date b{font-size:min(10vw,3rem)}
- .save .venue{font-size:min(10vw,3rem);line-height:1.1}
- .save .venue svg{display:block;width:22px;height:22px;margin:0 auto 4px}
- .save .time{background:none;padding:0;font-size:1.2rem;white-space:nowrap}
-}
-.muh b{font-size:clamp(2.2rem,10vw,4.4rem)}
-
-/* round logo (initials show only if logo.png is missing) */
+/* ================= HERO (phone first, classic names + clear details) ================= */
 .logo{display:block;width:min(30vw,130px);aspect-ratio:1;border-radius:50%;object-fit:contain;margin:0 auto 8px}
 .mono[hidden]{display:none}
+.muh b{font-size:clamp(2.2rem,10vw,4.4rem)}
 
-/* phone: date, place and time share one size */
+/* names: classic Roman capitals */
+.hero h1.script{font-family:'Cinzel','Cormorant Garamond',serif;font-weight:600;letter-spacing:.05em;line-height:1.25;font-size:clamp(1.6rem,8.2vw,2.6rem);white-space:nowrap}
+.hero h1 .ml,.hero h1 .hi{letter-spacing:0;font-size:.7em;line-height:1.5}
+.mid-top{text-align:center}
+.mid-top::after{content:"";display:block;width:70px;height:2px;margin:10px auto 0;background:var(--mint2);opacity:.6}
+
+/* details: date, place, muhurtham as three clear blocks */
+.hero .save{font-size:1rem;color:var(--ink);padding:0}
+.hero .save p{max-width:none;margin:0;text-align:center;line-height:1.15;font-size:1em;font-weight:inherit;white-space:normal;background:none;border-radius:0}
+.hero .save .date,.hero .save .venue,.hero .save .time{display:block;padding:12px 4px}
+.hero .save .date{padding-top:0}
+.hero .save .venue,.hero .save .time{border-top:1px solid rgba(89,13,128,.22)}
+.hero .save .ml,.hero .save .hi{font-size:.92em;line-height:1.3}
+.hero .save b,.hero .save .mo,.hero .save .wd,.hero .save .sub,.hero .save small,.hero .save .ap{display:block}
+.hero .save .date b{font-family:'Cinzel',serif;font-size:3.4em;font-weight:700;line-height:1;color:var(--rose)}
+.hero .save .mo{font-size:1.2em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.hero .save .wd{font-size:.9em;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.hero .save .venue svg{display:block;width:16px;height:16px;margin:0 auto 6px;fill:var(--mint2)}
+.hero .save .venue b{font-family:'Cinzel',serif;font-size:1.15em;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.hero .save .venue .ml b{font-family:'Noto Serif Malayalam',serif;font-size:1em}
+.hero .save .venue .hi b{font-family:'Noto Serif Devanagari',serif;font-size:1em}
+.hero .save .sub{font-style:italic;letter-spacing:.12em;margin-top:4px}
+.hero .save small{font-size:.72em;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mint2);margin-bottom:4px}
+.hero .save .time b{font-family:'Cinzel',serif;font-size:1.35em;font-weight:700;line-height:1.1;color:var(--rose)}
+.hero .save .ap{font-size:.9em;font-weight:700;letter-spacing:.2em;margin-top:2px}
+.hero .save .ml :is(.mo,.wd,.sub,small,.ap),.hero .save .hi :is(.mo,.wd,.sub,small,.ap){letter-spacing:0;text-transform:none;font-style:normal}
+
+/* phone layout: logo + blessing, names, then photo (left) with the details (right) */
 @media(max-width:736px){
  .hero{padding-top:8px}
- .duo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
- .mid-top{margin-top:4px}
+ .duo{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"head head" "top top" "pic bot";grid-template-rows:auto auto 1fr}
+ .mid-top{margin-top:4px;margin-bottom:10px;justify-self:center;padding:0}
+ .couple{align-self:end}
  .couple img{width:128%;max-height:calc(100svh - 340px)}
- .save{font-size:min(8.3vw,2.4rem);padding:0}
- .hero .save .date,.hero .save .venue,.hero .save .time{font-size:1em;font-weight:700;line-height:1.12;margin:0;letter-spacing:0}
- .hero .save .ml{font-size:.75em;line-height:1.35}
- .hero .save .hi{font-size:.85em;line-height:1.35}
+ .mid-bot{align-self:stretch;margin:0;display:flex}
+ .save{flex:1;display:flex;flex-direction:column;justify-content:center}
+}
+
+/* laptop: details sit in one row of three */
+@media(min-width:737px){
+ .hero h1.script{font-size:clamp(1.9rem,3.6vw,3.2rem)}
+ .hero .save{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;font-size:1rem}
+ .hero .save .date,.hero .save .venue,.hero .save .time{display:flex;flex-direction:column;justify-content:center;padding:4px 8px}
+ .hero .save .venue,.hero .save .time{border-top:0;border-left:1px solid rgba(89,13,128,.22)}
 }
