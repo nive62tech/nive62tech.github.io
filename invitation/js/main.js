@@ -52,3 +52,22 @@ addEventListener('scroll',grow,{passive:true});addEventListener('resize',drawVin
 const lbx=document.getElementById('lightbox');
 document.querySelectorAll('.pol .ph').forEach(p=>p.onclick=()=>{const i=p.querySelector('img');if(i&&lbx){lbx.querySelector('img').src=i.src;lbx.classList.add('open')}});
 if(lbx)lbx.onclick=()=>lbx.classList.remove('open');
+
+// ---- background effects: falling petals, rising droplets, twinkling sparkles, blossom corners ----
+(function(){
+ const R=(a,b)=>a+Math.random()*(b-a);
+ const hero=document.querySelector('.hero');
+ if(hero){
+  const fl=(x,y,s,r)=>{let g='<g transform="translate('+x+' '+y+') rotate('+r+') scale('+s+')">';for(let k=0;k<5;k++)g+='<ellipse cx="0" cy="-9" rx="6.5" ry="10" fill="'+(k%2?'#c68ce8':'#d9aef3')+'" transform="rotate('+k*72+')"/>';return g+'<circle r="3.4" fill="#7a2fa8"/><circle cx="1.4" cy="-1.2" r="1" fill="#f6d36b"/></g>'};
+  const br='<svg class="blossom %C" viewBox="0 0 200 230" aria-hidden="true"><g fill="none" stroke="#7a5a8a" stroke-width="3" stroke-linecap="round"><path d="M-5 18C45 28 85 62 112 112S160 190 196 222"/><path d="M62 44C70 20 90 8 112 4"/><path d="M96 90C70 100 50 120 40 148"/><path d="M128 140C150 128 170 126 192 130"/></g>'+fl(20,24,1,10)+fl(62,44,1.15,30)+fl(108,12,.9,-10)+fl(96,90,1.25,0)+fl(40,148,.95,20)+fl(128,140,1.1,5)+fl(190,132,.8,0)+fl(150,185,1,15)+fl(196,218,.7,0)+'<g fill="#9d59b8"><circle cx="112" cy="2" r="3"/><circle cx="40" cy="152" r="2.5"/><circle cx="192" cy="128" r="2.5"/></g></svg>';
+  hero.insertAdjacentHTML('afterbegin',br.replace('%C','tl')+br.replace('%C','bl')+br.replace('%C','br'));
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const fx=document.createElement('div');fx.className='fx';fx.setAttribute('aria-hidden','true');
+ const add=(cls,n,f)=>{for(let k=0;k<n;k++){const e=document.createElement('i');e.className=cls;f(e.style);fx.appendChild(e)}};
+ const cols=['#f6a5cf','#e9a2f0','#f3b8dd','#d9a6f5'];
+ add('petal',12,s=>{s.setProperty('--x',R(0,100)+'vw');s.setProperty('--s',R(10,20)+'px');s.setProperty('--c',cols[Math.floor(R(0,cols.length))]);s.setProperty('--t',R(12,22)+'s');s.setProperty('--d',-R(0,22)+'s');s.setProperty('--dx',R(-70,70)+'px')});
+ add('orb',9,s=>{s.setProperty('--x',R(0,100)+'vw');s.setProperty('--s',R(14,34)+'px');s.setProperty('--t',R(14,26)+'s');s.setProperty('--d',-R(0,26)+'s');s.setProperty('--dx',R(-40,40)+'px')});
+ add('spark',18,s=>{s.setProperty('--x',R(2,98)+'vw');s.setProperty('--y',R(4,96)+'vh');s.setProperty('--s',R(7,16)+'px');s.setProperty('--t',R(2.5,5.5)+'s');s.setProperty('--d',-R(0,6)+'s')});
+ document.body.appendChild(fx);
+})();
