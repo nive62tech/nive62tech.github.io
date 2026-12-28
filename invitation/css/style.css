@@ -281,3 +281,16 @@ footer .mono{margin-bottom:14px}
 .wish .wfrom b{display:block;font-size:.95rem;font-weight:700}
 .wish .wfrom small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint2);font-weight:700}
 @media(min-width:737px){.wish{padding:20px 22px 16px}.wish .wtext{font-size:1.1rem}.wish .wfrom b{font-size:1.05rem}}
+
+/* wish form */
+.wishform{max-width:460px;margin:-6px auto 40px;background:#fff;border-radius:24px;padding:18px 16px 16px;box-shadow:0 10px 30px rgba(139,67,186,.2);text-align:center}
+.wishform h3{font-size:1.3rem;margin-bottom:10px}
+.wishform label{display:block;text-align:left;font-weight:600;margin-bottom:12px}
+.wishform input[type=text],.wishform textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--cream);border:1px solid var(--mint2);border-radius:14px;resize:vertical}
+.wishform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wishform .btn{cursor:pointer;font:inherit;margin-top:2px}
+.wishform .btn:disabled{opacity:.6;cursor:wait}
+.wishform .wnote{font-size:.85rem;opacity:.75;margin:10px 0 0}
+.wishform .wok,.wishform .werr{margin:12px 0 0;font-weight:600}
+.wishform .werr{color:var(--rose)}
+.wempty{text-align:center;opacity:.8;margin:6px auto 30px;max-width:30ch}

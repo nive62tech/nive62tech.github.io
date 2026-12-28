@@ -71,3 +71,50 @@ if(lbx)lbx.onclick=()=>lbx.classList.remove('open');
  add('spark',18,s=>{s.setProperty('--x',R(2,98)+'vw');s.setProperty('--y',R(4,96)+'vh');s.setProperty('--s',R(7,16)+'px');s.setProperty('--t',R(2.5,5.5)+'s');s.setProperty('--d',-R(0,6)+'s')});
  document.body.appendChild(fx);
 })();
+
+// ---- Dear & Near: wishes go to a Google Form; only the ones you approve in the sheet show on the page ----
+(function(){
+ const f=document.getElementById('wishForm');if(!f)return;
+ const FORM=f.dataset.form||'',SHEET=f.dataset.sheet||'';
+ const ok=f.querySelector('.wok'),er=f.querySelector('.werr'),btn=f.querySelector('button');
+
+ // 1) sending a wish to the Google Form
+ let action='',eName='',eWish='';
+ try{
+  const u=new URL(FORM);
+  action=u.origin+u.pathname.replace(/\/viewform$/,'')+'/formResponse';
+  u.searchParams.forEach((v,k)=>{if(v==='AAA')eName=k;if(v==='BBB')eWish=k});
+ }catch(x){}
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  ok.hidden=true;er.hidden=true;
+  if(f.elements.botcheck.checked){ok.hidden=false;return}
+  if(!action||!eName||!eWish){er.hidden=false;return}
+  btn.disabled=true;
+  try{
+   const body=new URLSearchParams();
+   body.set(eName,f.elements.guest.value.trim());body.set(eWish,f.elements.wish.value.trim());
+   await fetch(action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+   f.reset();ok.hidden=false;
+  }catch(x){er.hidden=false}
+  btn.disabled=false;
+ });
+
+ // 2) showing only the approved wishes (the published "Approved" tab of your sheet)
+ if(!SHEET||SHEET.startsWith('PASTE'))return;
+ const wrap=document.querySelector('.vine-wrap'),empty=document.querySelector('.wempty');
+ const csv=t=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c!==''||r.length){r.push(c);rows.push(r)}return rows};
+ fetch(SHEET,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+  const rows=csv(t).filter(r=>r[2]&&r[2].trim()&&r[2].trim()!=='#N/A');
+  wrap.querySelectorAll('.moment').forEach(n=>n.remove());
+  if(empty)empty.hidden=rows.length>0;
+  rows.forEach(r=>{
+   const a=document.createElement('article');a.className='moment wish';
+   const p=document.createElement('p');p.className='wtext';p.textContent=r[2].trim();
+   const fr=document.createElement('p');fr.className='wfrom';
+   const b=document.createElement('b');b.textContent=(r[1]||'').trim();fr.appendChild(b);
+   a.appendChild(p);a.appendChild(fr);wrap.appendChild(a);
+  });
+  drawVine();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawVine);
+ }).catch(()=>{});
+})();
