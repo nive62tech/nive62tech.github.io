@@ -106,8 +106,7 @@ if(lbx)lbx.onclick=()=>lbx.classList.remove('open');
  const csv=t=>{const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c!==''||r.length){r.push(c);rows.push(r)}return rows};
  fetch(SHEET,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
   const rows=csv(t).filter(r=>r[2]&&r[2].trim()&&r[2].trim()!=='#N/A');
-  wrap.querySelectorAll('.moment').forEach(n=>n.remove());
-  if(empty)empty.hidden=rows.length>0;
+  rows.reverse(); // sheet is newest-first; add oldest first so the vine grows downward
   rows.forEach(r=>{
    const a=document.createElement('article');a.className='moment wish';
    const p=document.createElement('p');p.className='wtext';p.textContent=r[2].trim();
@@ -115,6 +114,7 @@ if(lbx)lbx.onclick=()=>lbx.classList.remove('open');
    const b=document.createElement('b');b.textContent=(r[1]||'').trim();fr.appendChild(b);
    a.appendChild(p);a.appendChild(fr);wrap.appendChild(a);
   });
+  if(empty)empty.hidden=wrap.querySelectorAll('.moment').length>0;
   drawVine();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawVine);
  }).catch(()=>{});
 })();
