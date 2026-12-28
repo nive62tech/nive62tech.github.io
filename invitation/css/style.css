@@ -270,3 +270,14 @@ footer .mono{margin-bottom:14px}
 .fx .spark{top:var(--y);width:var(--s);height:var(--s);background:radial-gradient(circle,#fff 35%,#f1d6ff 100%);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle var(--t) ease-in-out var(--d) infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+/* ================= WISHES (Dear & Near) ================= */
+.wishbtn{margin:-8px 0 34px}
+.wishnote{margin-bottom:6px}
+.wish{padding:12px 12px 10px}
+.wish::before{content:"\201C";display:block;font:3.2rem/.75 'Great Vibes',cursive;color:var(--mint2);margin-bottom:4px}
+.wish .wtext{font-size:.92rem;line-height:1.5;font-style:italic;margin:0}
+.wish .wfrom{margin:10px 0 0;padding-top:8px;border-top:1px solid rgba(89,13,128,.15);text-align:right;font-size:inherit}
+.wish .wfrom b{display:block;font-size:.95rem;font-weight:700}
+.wish .wfrom small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mint2);font-weight:700}
+@media(min-width:737px){.wish{padding:20px 22px 16px}.wish .wtext{font-size:1.1rem}.wish .wfrom b{font-size:1.05rem}}
