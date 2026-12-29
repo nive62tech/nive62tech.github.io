@@ -64,7 +64,6 @@ section.pad{padding:38px 16px 54px;max-width:1000px;margin:auto}
 .save .time{display:inline-block;margin:10px 0 0;padding:4px 8px;border-radius:14px;background:var(--mint);font-size:1.1rem;line-height:1.35;font-weight:600}
 
 /* ---- celebrations ---- */
-.wed-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 48px}
 .fn{text-align:center;max-width:46ch;margin:0 auto 44px}
 .fn h3{font-size:1.5rem;font-weight:600;line-height:1.3}
 .fn p{margin:6px 0}
@@ -72,26 +71,14 @@ section.pad{padding:38px 16px 54px;max-width:1000px;margin:auto}
 .fn::after{content:"";display:block;width:10px;height:10px;margin:30px auto 0;background:var(--rose);transform:rotate(45deg)}
 .fn:last-child::after,.fn.main::after{display:none}
 .fn .btn{font-size:.9rem;padding:4px 20px;margin-top:8px}
-.fn.main{grid-column:1/-1;order:3;max-width:none;margin:0;background:#fff;border-radius:28px;padding:34px 18px;box-shadow:0 10px 30px rgba(139,67,186,.25)}
+.fn.main{max-width:560px;margin:0 auto 32px;background:#fff;border-radius:28px;padding:34px 18px;box-shadow:0 10px 30px rgba(139,67,186,.25)}
 .fn.big h3{font-size:2.1rem}
-.kicker{font-weight:700;color:var(--mint2);font-size:1.1rem;margin-top:6px}
-.fn.big .part+.part{margin-top:26px;padding-top:22px;border-top:1px dashed var(--rose)}
-.fn.big .venue-l{font-size:1.3rem;font-weight:600;margin:8px 0 4px}
+.fn .venue-l{font-size:1.3rem;font-weight:600;margin:8px 0 4px}
 .muh small{display:block;font-size:1.05rem;color:var(--mint2);font-weight:700}
 .muh b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3rem,15vw,4.4rem);line-height:1.1;color:var(--rose)}
 .muh b .ml,.muh b .hi{font-size:.55em}
 .tba{font-size:.9em;opacity:.7;font-style:italic}
 
-/* hanging childhood photos */
-.hang{display:flex;justify-content:center;align-items:flex-start;border-top:2px solid rgba(139,67,186,.55)}
-.fr{transform-origin:top center;animation:sway 5s ease-in-out infinite;animation-delay:var(--d,0s)}
-.fr+.fr{margin-left:-9vw;position:relative;z-index:2}
-.fr i{display:block;width:2px;height:var(--len);background:rgba(139,67,186,.8);margin:0 auto;position:relative}
-.fr i::before{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--rose)}
-.fr .ph{width:26vw;max-width:110px;aspect-ratio:3/4;margin:0;border:5px solid #fff;border-radius:3px;box-shadow:0 8px 18px rgba(89,13,128,.25)}
-.fr:first-child .ph{transform:rotate(-3deg)}
-.fr+.fr .ph{transform:rotate(4deg)}
-@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 
 /* countdown */
 .count{background:var(--peach2);text-align:center;padding:44px 14px 56px}
@@ -142,7 +129,7 @@ section.pad{padding:38px 16px 54px;max-width:1000px;margin:auto}
 footer{text-align:center;padding:36px 16px;background:var(--peach2)}
 footer .mono{margin-bottom:14px}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.fr{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ================= DESKTOP (laptop and wider) ================= */
 @media(min-width:737px){
@@ -169,18 +156,13 @@ footer .mono{margin-bottom:14px}
  .save .venue{font-size:1.5rem}
  .save .venue svg{width:22px;height:22px}
  .save .time{font-size:1.15rem}
- .wed-wrap{grid-template-columns:1fr minmax(0,560px) 1fr;gap:20px;margin:10px auto 64px}
  .fn{margin-bottom:54px}
  .fn::after{margin-top:36px}
  .fn h3{font-size:1.6rem}
- .fn.main{grid-column:auto;order:0;padding:60px 26px}
+ .fn.main{padding:50px 26px}
  .fn.big h3{font-size:2.5rem}
- .fn.big .venue-l{font-size:1.4rem;margin-top:10px}
- .fn.big .part+.part{margin-top:28px;padding-top:24px}
+ .fn .venue-l{font-size:1.4rem;margin-top:10px}
  .muh b{font-size:clamp(3.6rem,11vw,5.8rem)}
- .hang{gap:0}
- .fr+.fr{margin-left:-40px}
- .fr .ph{width:150px;max-width:none;border-width:6px;box-shadow:0 10px 22px rgba(89,13,128,.25)}
  .count{padding:56px 18px 70px}
  #countdown{gap:14px;margin-top:26px}
  #countdown div{flex:none;max-width:none;min-width:76px;padding:10px 16px;border-radius:18px}
