@@ -64,20 +64,21 @@ section.pad{padding:38px 16px 54px;max-width:1000px;margin:auto}
 .save .time{display:inline-block;margin:10px 0 0;padding:4px 8px;border-radius:14px;background:var(--mint);font-size:1.1rem;line-height:1.35;font-weight:600}
 
 /* ---- celebrations ---- */
-.fn{text-align:center;max-width:46ch;margin:0 auto 44px}
-.fn h3{font-size:1.5rem;font-weight:600;line-height:1.3}
-.fn p{margin:6px 0}
-.fn .when{font-weight:600}
+.fn{font-size:1.35rem;font-weight:600;line-height:1.45;font-variant-numeric:lining-nums;text-align:center;max-width:46ch;margin:0 auto 44px}
+.fn h3{font-size:2.1rem;font-weight:700;line-height:1.3}
+.fn p{margin:8px 0}
+.fn .when{font-size:1.55rem;font-weight:700}
+.fn .clock{font-size:1.9rem;font-weight:700;color:var(--rose)}
 .fn::after{content:"";display:block;width:10px;height:10px;margin:30px auto 0;background:var(--rose);transform:rotate(45deg)}
 .fn:last-child::after,.fn.main::after{display:none}
-.fn .btn{font-size:.9rem;padding:4px 20px;margin-top:8px}
+.fn .btn{font-size:1.2rem;padding:8px 28px;margin-top:8px}
 .fn.main{max-width:560px;margin:0 auto 32px;background:#fff;border-radius:28px;padding:34px 18px;box-shadow:0 10px 30px rgba(139,67,186,.25)}
-.fn.big h3{font-size:2.1rem}
-.fn .venue-l{font-size:1.3rem;font-weight:600;margin:8px 0 4px}
-.muh small{display:block;font-size:1.05rem;color:var(--mint2);font-weight:700}
+.fn.big h3{font-size:2.5rem}
+.fn .venue-l{font-size:1.65rem;font-weight:700;line-height:1.3;margin:8px 0 4px}
+.muh small{display:block;font-size:1.4rem;color:var(--mint2);font-weight:700}
 .muh b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3rem,15vw,4.4rem);line-height:1.1;color:var(--rose)}
 .muh b .ml,.muh b .hi{font-size:.55em}
-.tba{font-size:.9em;opacity:.7;font-style:italic}
+.tba{font-size:.9em;opacity:.85;font-style:italic}
 
 
 /* countdown */
@@ -158,10 +159,10 @@ footer .mono{margin-bottom:14px}
  .save .time{font-size:1.15rem}
  .fn{margin-bottom:54px}
  .fn::after{margin-top:36px}
- .fn h3{font-size:1.6rem}
+ .fn h3{font-size:2.2rem}
  .fn.main{padding:50px 26px}
- .fn.big h3{font-size:2.5rem}
- .fn .venue-l{font-size:1.4rem;margin-top:10px}
+ .fn.big h3{font-size:2.7rem}
+ .fn .venue-l{font-size:1.7rem;margin-top:10px}
  .muh b{font-size:clamp(3.6rem,11vw,5.8rem)}
  .count{padding:56px 18px 70px}
  #countdown{gap:14px;margin-top:26px}
@@ -239,10 +240,10 @@ footer .mono{margin-bottom:14px}
 @keyframes glowdrift{from{transform:translate3d(-4%,-2%,0)}to{transform:translate3d(5%,4%,0)}}
 .hero .side{display:none}
 .blossom{position:absolute;z-index:0;pointer-events:none;overflow:visible;width:min(30vw,125px);height:auto}
-.blossom.tl{top:0;left:-8px}
+.blossom.tl{top:0;left:0;width:min(27vw,100px)}
 .blossom.bl{bottom:-6px;left:-10px;transform:scaleY(-1);opacity:.85}
 .blossom.br{bottom:-18px;right:-16px;width:min(20vw,85px);transform:rotate(180deg);opacity:.75}
-@media(min-width:737px){.blossom{width:190px}.blossom.br{width:150px;bottom:-24px;right:-20px}}
+@media(min-width:737px){.blossom{width:190px}.blossom.tl{width:180px}.blossom.br{width:150px;bottom:-24px;right:-20px}}
 .fx{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
 .fx i{position:absolute;display:block;font-style:normal;opacity:0;left:var(--x)}
 .fx .petal{top:-30px;width:var(--s);height:calc(var(--s)*1.3);border-radius:80% 0 80% 0;background:radial-gradient(circle at 30% 30%,#fff3fa,var(--c) 78%);animation:fall var(--t) linear var(--d) infinite}
@@ -276,3 +277,4 @@ footer .mono{margin-bottom:14px}
 .wishform .wok,.wishform .werr{margin:12px 0 0;font-weight:600}
 .wishform .werr{color:var(--rose)}
 .wempty{text-align:center;opacity:.8;margin:6px auto 30px;max-width:30ch}
+.wall:not(:empty)+.soon{display:none}
